@@ -1,0 +1,303 @@
+sourcing /opt/ros/jazzy/setup.bash
+sourcing /home/mohsin/ws/.venv/bin/activate
+export METAMODELS_PATH=/home/mohsin/ws/src/metamodels
+export INSTALL=/home/mohsin/ws/install
+export GRC_WS=/home/mohsin/ws
+export GRC=/home/mohsin/ws/src/grc_meta/script-grc
+add to PATH: /home/mohsin/ws/bin
+GRC environment ready: /home/mohsin/ws
+rerunning /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/quantities.py:153: UserWarning: Code: PointBodyLineToLinearDistance is not defined in namespace GEOM_OP_EXT
+  from motion_spec.rdf_parser.operations import (
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/quantities.py:153: UserWarning: Code: gradient-moment is not defined in namespace GEOM_OP_EXT
+  from motion_spec.rdf_parser.operations import (
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/operations.py:866: UserWarning: Code: Multiplication is not defined in namespace ALGO_EXT
+  Operator(ALGO_EXT.Multiplication, [ALGO_EXT["in"]], [ALGO_EXT.out]),
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/operations.py:867: UserWarning: Code: Division is not defined in namespace ALGO_EXT
+  Operator(ALGO_EXT.Division, [ALGO_EXT["dividend"], ALGO_EXT["divisor"]], [ALGO_EXT.out]),
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/quantities.py:153: UserWarning: Code: dividend is not defined in namespace ALGO_EXT
+  from motion_spec.rdf_parser.operations import (
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/quantities.py:153: UserWarning: Code: divisor is not defined in namespace ALGO_EXT
+  from motion_spec.rdf_parser.operations import (
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/operations.py:910: UserWarning: Code: VectorNorm is not defined in namespace GEOM_OP_EXT
+  Operator(GEOM_OP_EXT.VectorNorm, [GEOM_OP["in"], GEOM_OP["direction"]], [GEOM_OP_EXT["norm"]]),
+/home/mohsin/ws/src/motion-spec/src/motion_spec/rdf_parser/quantities.py:153: UserWarning: Code: norm is not defined in namespace GEOM_OP_EXT
+  from motion_spec.rdf_parser.operations import (
+[INFO] [1797515926.518960440] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797515926.518977402] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1797515926.519137391] [rosbag2_recorder]: Recording...
+[INFO] [1797515926.519293880] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:1030 (build_scene): build_scene: 1 robot(s), objects=5[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:987 (attach_to_spec): attach_to_spec: parent='pinch_site' prefix=''[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:987 (attach_to_spec): attach_to_spec: parent='wrist_ft_mount' prefix='g_'[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:628 (compile_and_make_data): scene compiled: nq=22 nv=21 nbody=30[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:1500 (init_robot_from_chain): init_robot_from_chain: 11 segments, 7 joints, prefix=''[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:1540 (init_robot_from_chain): chain adopted: 7 joints, 11 segments[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2603 (vr_egl_init): EGL 1.5 headless context ready[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2603 (vr_egl_init): EGL 1.5 headless context ready[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2603 (vr_egl_init): EGL 1.5 headless context ready[0m
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_START
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_WAIT
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2603 (vr_egl_init): EGL 1.5 headless context ready[0m
+[INFO] [1797515928.154930544] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1797515928.159136891] [rosbag2_recorder]: Subscribed to topic '/bdd/events'
+[INFO] [1797515928.166114179] [rosbag2_recorder]: Subscribed to topic '/sim/ground_truth/recognized_objects'
+[INFO] [1797515928.171811351] [rosbag2_recorder]: Subscribed to topic '/bdd/status'
+[INFO] [1797515928.173977689] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797515928.177758959] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1797515928.180795992] [rosbag2_recorder]: Subscribed to topic '/ee_wrench'
+[INFO] [1797515928.181726225] [rosbag2_recorder]: Subscribed to topic '/ee_wrench_est'
+[INFO] [1797515928.186704066] [rosbag2_recorder]: Subscribed to topic '/joint_states'
+[INFO] [1797515928.189279327] [rosbag2_recorder]: Subscribed to topic '/obs_policy/container_not_dropped'
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2671 (init_video_recorder): VideoRecorder: 1280x720 @ 30 fps -> /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/spectator.mp4[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2671 (init_video_recorder): VideoRecorder: 1920x1080 @ 30 fps -> /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/rk.mp4[0m
+[mj_kdl INFO ] mj_kdl_wrapper.cpp:2671 (init_video_recorder): VideoRecorder: 1920x1080 @ 30 fps -> /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/perception.mp4[0m
+[INFO] [1797515928.762551144] [rosbag2_recorder]: Subscribed to topic '/recognized_objects'
+[INFO] [1797515928.768014546] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[WARN] [1797515944.564101512] [motion_spec_monitor]: ignoring 3 entries in goal field 'parameters'
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_LOOK
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_HANDLE_DETECTED
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_OBJ_LOCATED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_TOUCH
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_TABLE_TOUCHED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_SLIDE
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_OBJ_REACHED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_CLOSE
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_OBJ_GRASPED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_LIFT
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_OBJECT_LIFTED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_TARE_AFTER_LIFT
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_TARE_COMPLETED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_TRANSPORT
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_INTERACTION_DETECTED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_COMPLIANCE
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_REACHED_PRE_PLACEMENT_HEIGHT_FROM_COMPLIANCE
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_PLACE_DOWN
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_REACHED_PLACEMENT_POSE
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_OPEN
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_OBJ_RELEASED
+[fsm] state   https://secorolab.github.io/models/demos/collab/coordination/S_DONE
+[fsm] event   https://secorolab.github.io/models/demos/collab/coordination/E_RUN_ENDED
+[mj_kdl] recording saved to /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/perception.mp4
+[mj_kdl] recording saved to /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/rk.mp4
+[mj_kdl] recording saved to /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/logs/spectator.mp4
+[run] 13613 of 63489 cycles overran the control period
+[INFO] [1797516018.511794599] [rosbag2_recorder]: Pausing recording.
+[INFO] [1797516018.519266125] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1797516018.519323699] [rosbag2_recorder]: Recording stopped
+provenance consolidation failed: /home/mohsin/ws/generation/collab_icra_sim_near_left/20261217T102106704080Z/runs/run-20261217T135845614506Z/runtime/runtime.ttl: missing, the run has nothing to consolidate
+Failed run run-20261217T135845614506Z after 0:01:35.452971
+Error: rec.ld.json: REC SHACL validation failed: Validation Report
+Conforms: False
+Results (35):
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:MetricShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_accepted_frames/0>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_accepted_frames/0>
+	Message: Value does not have class qudt:Quantity
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:MetricShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_attempted_frames/0>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_attempted_frames/0>
+	Message: Value does not have class qudt:Quantity
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:MetricShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_complete/0>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_complete/0>
+	Message: Value does not have class qudt:Quantity
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:MetricShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_dropped_frames/0>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_dropped_frames/0>
+	Message: Value does not have class qudt:Quantity
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:MetricShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_written_frames/0>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_written_frames/0>
+	Message: Value does not have class qudt:Quantity
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/bag>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/bag>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/build_main>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/build_main>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_contract_frame_log.proto>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_contract_frame_log.proto>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_controller>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_controller>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_collab_icra_sim_near_left-app.ld.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_collab_icra_sim_near_left-app.ld.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_collab_icra_sim_near_left-derived.ld.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_collab_icra_sim_near_left-derived.ld.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_ir.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_model_ir.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_provenance_dsl.ld.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_provenance_dsl.ld.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_provenance_motion-spec.ld.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/generated_provenance_motion-spec.ld.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_console.log>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_console.log>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_frame_log.pb.health.json>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_frame_log.pb.health.json>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_frame_log.pb>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/logs_frame_log.pb>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab.scene>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab.scene>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab.scenex>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab.scenex>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab_icra.fsm>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab_icra.fsm>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab_icra_sim_near_left.robmot>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_collab_icra_sim_near_left.robmot>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_kinova-ft-2f85.ktree>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_kinova-ft-2f85.ktree>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_kinova_gen3_7dof.ktree>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_kinova_gen3_7dof.ktree>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_robot_sim.toml>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_robot_sim.toml>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_robotiq_2f85.ktree>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location/source_robotiq_2f85.ktree>
+	Message: Value does not have class prov:Location
+Constraint Violation in ClassConstraintComponent (http://www.w3.org/ns/shacl#ClassConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: rec:PathLocationShape
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location>
+	Value Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/location>
+	Message: Value does not have class prov:Location
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/motion_spec>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/motion_spec>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/pyshacl>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/pyshacl>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/rdflib>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/rdflib>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/rec>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/dependency/rec>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_accepted_frames/0>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_accepted_frames/0>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_attempted_frames/0>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_attempted_frames/0>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_complete/0>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_complete/0>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_dropped_frames/0>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_dropped_frames/0>->rec:label
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path rec:label ]
+	Focus Node: <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_written_frames/0>
+	Result Path: rec:label
+	Message: Less than 1 values on <https://secorolab.github.io/rec/run/run-20261217T135845614506Z/metric/frame_log_written_frames/0>->rec:label
+

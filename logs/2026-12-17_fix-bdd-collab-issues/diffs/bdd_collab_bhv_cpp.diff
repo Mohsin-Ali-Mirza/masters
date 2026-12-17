@@ -1,0 +1,101 @@
+diff --git a/config/collab_sim_perception.yml b/config/collab_sim_perception.yml
+index ac2cea0..3d8bb5d 100644
+--- a/config/collab_sim_perception.yml
++++ b/config/collab_sim_perception.yml
+@@ -58,6 +58,23 @@ frames:
+     roll: 1.5708
+     pitch: 0.0
+     yaw: -3.14159
++- frame: drawer_root
++  iri: collab-scn:collab-kgraph/drawer-body/drawer-root
++  fixed:
++  - wrt: marker_handle
++    x: -0.065
++    y: -0.04
++    z: -0.1
++    roll: -1.5708
++    pitch: 0.0
++    yaw: 0.0
++  - wrt: marker_back
++    x: 0.0
++    y: -0.04
++    z: -0.1
++    roll: 1.5708
++    pitch: 0.0
++    yaw: -3.14159
+ ref_frame: base_link
+ objects:
+ - name: robot_table_obj
+@@ -67,7 +84,7 @@ objects:
+   frame: drawer_handle
+   iri: collab-scn:collab-kgraph/drawer-body/drawer-handle
+ - name: drawer_obj
+-  frame: drawer_handle
++  frame: drawer_root
+   iri: collab-scn:drawer
+ - name: rk_table_obj
+   frame: rk_table_top
+diff --git a/models/collab/markers.yml b/models/collab/markers.yml
+index 64d78c8..76bab0d 100644
+--- a/models/collab/markers.yml
++++ b/models/collab/markers.yml
+@@ -87,6 +87,27 @@ frames:
+         roll: 1.5708
+         pitch: 0.0
+         yaw: -3.14159
++  # The container's own frame (drawer-root, the tray's geometric centre), for the scenario's
++  # `drawer` object. Offsets = marker -> drawer_handle above, composed with the scene model's
++  # handle-in-drawer pose (0, -0.12, 0.04) inverted. Using drawer_handle for the object put
++  # every container-location evaluation 0.12 m off the container centre.
++  - frame: drawer_root
++    iri: collab-scn:collab-kgraph/drawer-body/drawer-root
++    fixed:
++      - wrt: marker_handle
++        x: -0.065
++        y: -0.04
++        z: -0.10
++        roll: -1.5708
++        pitch: 0.0
++        yaw: 0.0
++      - wrt: marker_back
++        x: 0.0
++        y: -0.04
++        z: -0.10
++        roll: 1.5708
++        pitch: 0.0
++        yaw: -3.14159
+ 
+ objects:
+   - name: robot_table_obj
+@@ -99,7 +120,7 @@ objects:
+   # The same reading under the object's own IRI: `of:` takes a frame, the scenario takes an
+   # object, and the two match detections by different URIs.
+   - name: drawer_obj
+-    frame: drawer_handle
++    frame: drawer_root
+     iri: collab-scn:drawer
+   - name: rk_table_obj
+     frame: rk_table_top
+diff --git a/models/collab_icra/collab_icra_real.robmot b/models/collab_icra/collab_icra_real.robmot
+index f9accf2..e8dc950 100644
+--- a/models/collab_icra/collab_icra_real.robmot
++++ b/models/collab_icra/collab_icra_real.robmot
+@@ -105,6 +105,10 @@ ros (ns=app) {
+         ext-force-wrench: topic "/ee_wrench" message "geometry_msgs/msg/WrenchStamped",
+         ext-force-est-wrench: topic "/ee_wrench_est" message "geometry_msgs/msg/WrenchStamped",
+         ee-pose: topic "/ee_pose" message "geometry_msgs/msg/PoseStamped",
++        // The observation spec (collab_icra.bddx, ee-position-tf) reads the gripper from TF
++        // frame g_pinch, as in simulation. Without this publisher every real-robot
++        // container-not-dropped evaluation was Unknown ("expected 2 inputs").
++        ee-tf: topic "/tf" message "tf2_msgs/msg/TFMessage",
+         bdd-events: topic "/bdd/events" message "bdd_ros2_interfaces/msg/Event",
+     },
+     subscribers {
+@@ -131,6 +135,7 @@ ros (ns=app) {
+         publish at 100.0 Hz to <ros.publishers.ext-force-wrench> with <shared.world.ext-force>,
+         publish at 100.0 Hz to <ros.publishers.ext-force-est-wrench> with <shared.world.ext-force-est>,
+         publish at 100.0 Hz to <ros.publishers.ee-pose> with <shared.world.pose-ee-base>,
++        publish at 100.0 Hz to <ros.publishers.ee-tf> with <shared.world.pose-ee-base>,
+     },
+ }
+ 

@@ -1,0 +1,68 @@
+diff --git a/bdd_exec_ros2/executables/bdd_coordination_node.py b/bdd_exec_ros2/executables/bdd_coordination_node.py
+index f74c504..5314b55 100644
+--- a/bdd_exec_ros2/executables/bdd_coordination_node.py
++++ b/bdd_exec_ros2/executables/bdd_coordination_node.py
+@@ -24,6 +24,7 @@ from ament_index_python import get_package_share_directory
+ from bdd_dsl.models.observation import (
+     ObservationManager,
+     TrinaryStamped,
++    make_trin_policy_persistent,
+     trin_policy_and,
+ )
+ from bdd_dsl.models.user_story import ScenarioVariantModel, UserStoryLoader
+@@ -205,6 +206,8 @@ class BddCoordNode(Node):
+     _evt_pub: Publisher
+     _evt_sub: Subscription
+     _scr_status_pub: Publisher
++    # Kleene conjunction unless the 'fluent_reduction' parameter selects otherwise.
++    _trinaries_policy = staticmethod(trin_policy_and)
+ 
+     def __init__(self, node_name: str) -> None:
+         super().__init__(node_name)
+@@ -220,6 +223,11 @@ class BddCoordNode(Node):
+         self.declare_parameter("scene_setup_mode", SceneSetupMode.NONE.value)
+         self.declare_parameter("simulation_service_namespace", "/")
+         self.declare_parameter("world_entity_name", "world")
++        # How a fluent's evaluations within its interval are reduced to one verdict:
++        # "and" (Kleene conjunction; any single False sample fails the fluent) or
++        # "persistent" (False/Unknown only if it lasts at least min_violation_duration s).
++        self.declare_parameter("fluent_reduction", "and")
++        self.declare_parameter("min_violation_duration", 0.25)
+ 
+         use_sim_time = self.get_parameter("use_sim_time").value
+         self.get_logger().info(f"use_sim_time: {use_sim_time}")
+@@ -240,6 +248,25 @@ class BddCoordNode(Node):
+             )
+         self.tf_max_age = tf_max_age
+ 
++        reduction = self.get_parameter("fluent_reduction").value
++        min_violation = self.get_parameter("min_violation_duration").value
++        if reduction == "and":
++            self._trinaries_policy = trin_policy_and
++        elif reduction == "persistent":
++            if not isinstance(min_violation, float) or min_violation < 0.0:
++                raise ValueError(
++                    f"'min_violation_duration' must be a non-negative float, got: {min_violation}"
++                )
++            self._trinaries_policy = make_trin_policy_persistent(min_violation)
++        else:
++            raise ValueError(
++                f"'fluent_reduction' must be 'and' or 'persistent', got: {reduction}"
++            )
++        self.get_logger().info(
++            f"fluent reduction: {reduction}"
++            + (f" (min {min_violation} s)" if reduction == "persistent" else "")
++        )
++
+         # Behaviour action server
+         server_name = self.get_parameter("bhv_server_name").value
+         self.get_logger().info(f"Behaviour server name: {server_name}")
+@@ -870,7 +897,7 @@ class BddCoordNode(Node):
+                     obs_manager=scr_ctx.obs_manager,
+                     scr_rep=scr_ctx.scr_rep,
+                     now=now,
+-                    trinaries_policy=trin_policy_and,
++                    trinaries_policy=self._trinaries_policy,
+                 )
+                 status_msg.scenarios.append(scr_status)
+ 

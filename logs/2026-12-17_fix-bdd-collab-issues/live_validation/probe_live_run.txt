@@ -1,0 +1,55 @@
+EVENT 11.369999999000001 https://secorolab.github.io/models/demos/collab/icra/scenario-start
+EVENT 27.598 https://secorolab.github.io/models/demos/collab/coordination/E_PICK_START
+EVENT 39.163999999 https://secorolab.github.io/models/demos/collab/coordination/E_PICK_END
+EVENT 49.437999999 https://secorolab.github.io/models/demos/collab/coordination/E_INTERACTION_DETECTED
+EVENT 55.719999999 https://secorolab.github.io/models/demos/collab/coordination/E_PLACE_START
+EVENT 58.498999999 https://secorolab.github.io/models/demos/collab/coordination/E_PLACE_END
+EVENT 60.509999999 https://secorolab.github.io/models/demos/collab/icra/scenario-end
+TF ('/tf', 'base_link', 'drawer_handle') 127
+TF ('/tf', 'base_link', 'drawer_root') 127
+TF ('/tf', 'base_link', 'g_pinch') 3941
+TF ('/tf', 'base_link', 'marker_1') 147
+TF ('/tf', 'base_link', 'marker_2') 109
+TF ('/tf', 'marker_anchor', 'perception') 439
+TF ('/tf', 'rk_anchor', 'rk') 357
+TF ('/tf_static', 'base_link', 'marker_anchor') 1
+TF ('/tf_static', 'base_link', 'rk_anchor') 1
+TF ('/tf_static', 'base_link', 'rk_table_top') 1
+TF ('/tf_static', 'base_link', 'robot_table_top') 1
+status msgs 100
+SCENARIO collab-icra:policy-comparison result 0 
+  bhv 1 
+  FLUENT pick-distance-gt-policy n 4 {1: 4} result 1 | all assertions are true
+     first reason: linear distance 0.15 m is less than 0.3 m
+  FLUENT pick-distance-aruco-policy n 19 {1: 5, 2: 14} result 2 | at least one assertion is unknown
+     first reason: linear distance 0.164925 m is less than 0.3 m
+  FLUENT pick-center-gt-policy n 4 {1: 4} result 1 | all assertions are true
+     first reason: center inside boundary
+  FLUENT pick-center-aruco-policy n 19 {1: 5, 2: 14} result 2 | at least one assertion is unknown
+     first reason: center inside boundary
+  FLUENT pick-footprint-gt-policy n 4 {1: 4} result 1 | all assertions are true
+     first reason: footprint outside ratio 0.000% within 5.000% limit
+  FLUENT pick-footprint-aruco-policy n 19 {1: 5, 2: 14} result 2 | at least one assertion is unknown
+     first reason: footprint outside ratio 0.000% within 5.000% limit
+  FLUENT container-not-dropped-policy n 233 {2: 233} result 2 | at least one assertion is unknown
+     first reason: linear distance expected 2 inputs, received 1
+  FLUENT place-distance-gt-policy n 4 {0: 4} result 0 | at least one assertion is false
+     first reason: linear distance 0.394082 m is not less than 0.3 m
+  FLUENT place-distance-aruco-policy n 25 {2: 12, 0: 13} result 0 | at least one assertion is false
+     first reason: linear distance expected 2 inputs, received 1
+  FLUENT place-center-gt-policy n 4 {0: 4} result 0 | at least one assertion is false
+     first reason: center outside boundary
+  FLUENT place-center-aruco-policy n 25 {2: 12, 0: 13} result 0 | at least one assertion is false
+     first reason: containment expected 2 inputs, received 1
+  FLUENT place-footprint-gt-policy n 4 {0: 4} result 0 | at least one assertion is false
+     first reason: footprint outside ratio 51.189% exceeds 5.000% limit
+  FLUENT place-footprint-aruco-policy n 25 {2: 12, 0: 13} result 0 | at least one assertion is false
+     first reason: containment expected 2 inputs, received 1
+  FLUENT force-instantaneous-policy n 1410 {1: 1410} result 1 | all assertions are true
+     first reason: force norm 2.670 N within 15.000 N limit
+  FLUENT force-rms-policy n 1385 {1: 1385} result 1 | all assertions are true
+     first reason: RMS force norm 0.880 N within 15.000 N limit over 0.250 s
+  FLUENT estimated-force-instantaneous-policy n 1408 {1: 1408} result 1 | all assertions are true
+     first reason: force norm 0.036 N within 15.000 N limit
+  FLUENT estimated-force-rms-policy n 1383 {1: 1383} result 1 | all assertions are true
+     first reason: RMS force norm 0.191 N within 15.000 N limit over 0.250 s

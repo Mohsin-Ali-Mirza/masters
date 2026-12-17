@@ -1,0 +1,18 @@
+policy                              sim P/F/U/M      n     real P/F/U/M      n
+pick-distance-gt                       40/0/0/0      4         0/0/0/20      -
+pick-center-gt                         40/0/0/0      4         0/0/0/20      -
+pick-footprint-gt                      40/0/0/0      4         0/0/0/20      -
+pick-distance-aruco                    0/0/40/0      4         19/1/0/0      4
+pick-center-aruco                      0/0/40/0      4         20/0/0/0      4
+pick-footprint-aruco                   0/0/40/0      4         20/0/0/0      4
+container-not-dropped                  0/40/0/0     57         0/0/20/0    496
+force-instantaneous                   22/18/0/0   1652         1/19/0/0   2506
+force-rms                              40/0/0/0   1627         3/17/0/0   2481
+estimated-force-instantaneous          40/0/0/0   1654         1/19/0/0   2506
+estimated-force-rms                    40/0/0/0   1628         7/13/0/0   2481
+place-distance-gt                      31/9/0/0      4         0/0/0/20      -
+place-center-gt                        40/0/0/0      4         0/0/0/20      -
+place-footprint-gt                     32/8/0/0      4         0/0/0/20      -
+place-distance-aruco                   33/4/3/0      4         14/5/1/0      4
+place-center-aruco                     37/0/3/0      4         18/1/1/0      4
+place-footprint-aruco                  32/5/3/0      4         14/6/0/0      4

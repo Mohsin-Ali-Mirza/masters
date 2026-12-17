@@ -1,0 +1,4 @@
+pick-distance-gt-policy distances: [0.15, 0.15, 0.15, 0.15] | reasons: {'linear distance # m is less than # m': 4}
+pick-distance-aruco-policy distances: [0.165, 0.165, 0.121, 0.121, 0.121] | reasons: {'linear distance # m is less than # m': 5, 'linear distance expected # inputs, received #': 14}
+place-distance-gt-policy distances: [0.394, 0.393, 0.393, 0.393] | reasons: {'linear distance # m is not less than # m': 4}
+place-distance-aruco-policy distances: [0.394, 0.394, 0.394, 0.394, 0.394, 0.394, 0.394, 0.394] | reasons: {'linear distance expected # inputs, received #': 12, 'linear distance # m is not less than # m': 13}

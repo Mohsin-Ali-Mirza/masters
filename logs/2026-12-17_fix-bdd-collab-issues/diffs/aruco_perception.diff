@@ -1,0 +1,187 @@
+diff --git a/aruco_perception/detect_objects_node.py b/aruco_perception/detect_objects_node.py
+index 806c8ec..9316b19 100644
+--- a/aruco_perception/detect_objects_node.py
++++ b/aruco_perception/detect_objects_node.py
+@@ -283,7 +283,10 @@ class DetectObjectsNode(Node):
+                 continue
+ 
+             tf_msg = TransformStamped()
+-            tf_msg.header.stamp = now.to_msg()
++            # Stamp the marker pose with the image capture time, not the time it was
++            # processed: consumers pair it with other time-stamped evidence (e.g. the
++            # gripper pose), and a processing-time stamp makes an old pose look current.
++            tf_msg.header.stamp = msg.header.stamp
+             tf_msg.header.frame_id = self.table_anchor_frame
+             tf_msg.child_frame_id = f"marker_{marker_id}"
+             tf_msg.transform.translation.x = float(translation[0])
+diff --git a/aruco_perception/object_pose_node.py b/aruco_perception/object_pose_node.py
+index d483116..dac6bfc 100644
+--- a/aruco_perception/object_pose_node.py
++++ b/aruco_perception/object_pose_node.py
+@@ -70,7 +70,7 @@ class ObjectPoseNode(DetectObjectsNode):
+         super().__init__(node_name="object_pose_node")
+ 
+         self.declare_parameter("objects_topic", "/recognized_objects")
+-        self.declare_parameter("rate_hz", 2.0)
++        self.declare_parameter("rate_hz", 20.0)
+         self.declare_parameter("publish_markers", False)
+ 
+         graph = self.scene_graph
+@@ -119,6 +119,7 @@ class ObjectPoseNode(DetectObjectsNode):
+                 }
+             )
+         self.objects = objects
++        self._last_source_ns = {}
+ 
+         self.objects_pub = self.create_publisher(
+             Detection3DArray, self.get_parameter("objects_topic").value, 10
+@@ -145,7 +146,10 @@ class ObjectPoseNode(DetectObjectsNode):
+ 
+             age = (now - Time.from_msg(transform.header.stamp)).nanoseconds / 1e9
+             if age <= self.max_tf_age:
+-                return transform_message_value(transform.transform) * marker_to_frame
++                return (
++                    transform_message_value(transform.transform) * marker_to_frame,
++                    transform.header.stamp,
++                )
+         return None
+ 
+     def timer_callback(self):
+@@ -156,12 +160,20 @@ class ObjectPoseNode(DetectObjectsNode):
+         detections.header.frame_id = self.table_anchor_frame
+         published = []
+ 
++        source_stamps = []
+         for configured_object in self.objects:
+-            pose = (
+-                self._dynamic_pose(configured_object["source"], now)
+-                if configured_object["dynamic"]
+-                else configured_object["source"]
+-            )
++            # A marker-derived pose keeps the stamp of the marker observation it was
++            # computed from; re-stamping it with `now` would present a pose that can be
++            # up to max_tf_age old as current. Static model poses are valid at any time.
++            object_stamp = stamp
++            if configured_object["dynamic"]:
++                dynamic = self._dynamic_pose(configured_object["source"], now)
++                if dynamic is None:
++                    continue
++                pose, object_stamp = dynamic
++                source_stamps.append(Time.from_msg(object_stamp))
++            else:
++                pose = configured_object["source"]
+             if pose is None:
+                 continue
+             if configured_object["upright"] is not None:
+@@ -170,19 +182,33 @@ class ObjectPoseNode(DetectObjectsNode):
+             detection = detection_msg(
+                 configured_object["iri"],
+                 self.table_anchor_frame,
+-                stamp,
++                object_stamp,
+                 pose.translation,
+                 pose.rotation.as_quat(),
+             )
+             detections.detections.append(detection)
+             published.append((configured_object, detection))
+             if configured_object["dynamic"]:
++                # Broadcast a marker-derived frame only once per marker observation:
++                # TF rejects repeated stamps, and a repeat is not new evidence.
++                key = configured_object["frame"]
++                source_ns = Time.from_msg(object_stamp).nanoseconds
++                if self._last_source_ns.get(key) == source_ns:
++                    continue
++                self._last_source_ns[key] = source_ns
+                 self.tf_broadcaster.sendTransform(
+                     transform_stamped(
+-                        self.table_anchor_frame, configured_object["frame"], stamp, pose
++                        self.table_anchor_frame,
++                        configured_object["frame"],
++                        object_stamp,
++                        pose,
+                     )
+                 )
+ 
++        if source_stamps:
++            # The array is as old as its oldest marker-derived pose; observation time
++            # extractors read this header stamp.
++            detections.header.stamp = min(source_stamps).to_msg()
+         self.objects_pub.publish(detections)
+         if self.markers_pub is not None:
+             self.markers_pub.publish(self._visualization_markers(published, stamp))
+diff --git a/config/table_setup.yml b/config/table_setup.yml
+index 9d6573f..60ccdea 100644
+--- a/config/table_setup.yml
++++ b/config/table_setup.yml
+@@ -54,6 +54,27 @@ frames:
+         roll: 1.5708
+         pitch: 0.0
+         yaw: -3.14159
++  # The container's own frame (drawer-root, the tray's geometric centre) for the scenario's
++  # `drawer` object: marker -> drawer_handle above composed with the scene model's
++  # handle-in-drawer pose (0, -0.12, 0.04) inverted.
++  - frame: drawer_root
++    iri: collab-scn:collab-kgraph/drawer-body/drawer-root
++    upright: rk_anchor
++    fixed:
++      - wrt: marker_handle
++        x: 0.0575
++        y: -0.04
++        z: -0.10
++        roll: -1.5708
++        pitch: 0.0
++        yaw: 0.0
++      - wrt: marker_back
++        x: 0.0
++        y: -0.04
++        z: -0.10
++        roll: 1.5708
++        pitch: 0.0
++        yaw: -3.14159
+   - frame: marker_handle
+     marker:
+       marker_size: 0.08
+@@ -73,7 +94,7 @@ objects:
+     frame: drawer_handle
+     iri: collab-scn:collab-kgraph/drawer-body/drawer-handle
+   - name: drawer_obj
+-    frame: drawer_handle
++    frame: drawer_root
+     iri: collab-scn:drawer
+   - name: rk_table_obj
+     frame: rk_table_top
+diff --git a/test/test_utils.py b/test/test_utils.py
+index 66c55fb..7cd86ff 100644
+--- a/test/test_utils.py
++++ b/test/test_utils.py
+@@ -105,9 +105,12 @@ def test_dynamic_object_is_published_as_detection_and_tf():
+                 "iri": "urn:test:drawer",
+                 "source": None,
+                 "dynamic": True,
++                "upright": None,
+             }
+         ],
+-        _dynamic_pose=lambda source, now: pose,
++        # the marker observation the pose was derived from is 0.4 s older than now
++        _dynamic_pose=lambda source, now: (pose, RclpyTime(seconds=0.6).to_msg()),
++        _last_source_ns={},
+         objects_pub=SimpleNamespace(publish=detections.append),
+         markers_pub=None,
+         tf_broadcaster=SimpleNamespace(sendTransform=transforms.append),
+@@ -118,6 +121,16 @@ def test_dynamic_object_is_published_as_detection_and_tf():
+     assert len(detections[0].detections) == 1
+     assert transforms[0].header.frame_id == "table_anchor"
+     assert transforms[0].child_frame_id == "drawer_handle"
++    # the pose keeps the stamp of its marker observation, not the publishing time
++    assert transforms[0].header.stamp.sec == 0
++    assert transforms[0].header.stamp.nanosec == 600_000_000
++    assert detections[0].detections[0].header.stamp.nanosec == 600_000_000
++    assert detections[0].header.stamp.nanosec == 600_000_000
++
++    # the same marker observation is not broadcast twice, but is still reported
++    ObjectPoseNode.timer_callback(node)
++    assert len(transforms) == 1
++    assert len(detections[1].detections) == 1
+ 
+ 
+ def test_collab_model_frames_resolve_in_the_configured_reference_frame():

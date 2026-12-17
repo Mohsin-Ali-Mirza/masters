@@ -1,0 +1,21 @@
+{
+ "marker_1": {
+  "samples": 77,
+  "frac_ge_0.12_from_gripper": 0.364,
+  "gt_err_median": 0.0762,
+  "gt_err_p95": 0.125,
+  "gt_n": 21
+ },
+ "marker_2": {
+  "samples": 1068,
+  "frac_ge_0.12_from_gripper": 0.054,
+  "gt_err_median": 0.0089,
+  "gt_err_p95": 0.3332,
+  "gt_n": 234
+ },
+ "best_lag_s_median": -0.0599999999999995,
+ "best_lag_s_p10_p90": [
+  -0.2599999999999997,
+  0.06000000000000061
+ ]
+}

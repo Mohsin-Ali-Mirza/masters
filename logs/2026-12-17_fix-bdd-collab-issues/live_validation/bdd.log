@@ -1,0 +1,332 @@
+sourcing /opt/ros/jazzy/setup.bash
+sourcing /home/mohsin/ws/.venv/bin/activate
+export METAMODELS_PATH=/home/mohsin/ws/src/metamodels
+export INSTALL=/home/mohsin/ws/install
+export GRC_WS=/home/mohsin/ws
+export GRC=/home/mohsin/ws/src/grc_meta/script-grc
+add to PATH: /home/mohsin/ws/bin
+GRC environment ready: /home/mohsin/ws
+[INFO] [launch]: All log files can be found below /home/mohsin/.ros/log/2026-12-17-14-58-45-668248-mohsin-133546
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [bdd_coordination_node-1]: process started with pid [133585]
+[INFO] [world_pose_node-2]: process started with pid [133586]
+[INFO] [object_pose_node-3]: process started with pid [133587]
+[world_pose_node-2] [INFO] [1797515927.837374740] [world_pose_node]: World pose node started for anchored sensors: robot_table_camera, rk_table_camera
+[bdd_coordination_node-1] [INFO] [1797515928.092283746] [bdd.collab_coordinator]: use_sim_time: True
+[bdd_coordination_node-1] [INFO] [1797515928.093047317] [bdd.collab_coordinator]: Timeout (seconds): 60.0
+[bdd_coordination_node-1] [INFO] [1797515928.093678055] [bdd.collab_coordinator]: fluent reduction: and
+[bdd_coordination_node-1] [INFO] [1797515928.094322491] [bdd.collab_coordinator]: Behaviour server name: /bdd/collab_bhv_server
+[bdd_coordination_node-1] [INFO] [1797515928.101630206] [bdd.collab_coordinator]: Start topic: start
+[bdd_coordination_node-1] [INFO] [1797515928.105845964] [bdd.collab_coordinator]: Event topic: /bdd/events
+[bdd_coordination_node-1] [INFO] [1797515928.109549988] [bdd.collab_coordinator]: YAML list of graph models: /home/mohsin/ws/install/bdd_collab_bhv_cpp/share/bdd_collab_bhv_cpp/models/collab_icra/collab_icra_models.yaml
+[object_pose_node-3] [INFO] [1797515928.725962469] [object_pose_node]: Detect Objects node started for sensors: robot_table_camera, rk_table_camera
+[object_pose_node-3] [INFO] [1797515928.738387597] [object_pose_node]: Reporting 4 configured objects in base_link
+[world_pose_node-2] [WARN] [1797515928.812186514] [world_pose_node]: Camera info for 'rk_table_camera' not received yet, skipping
+[object_pose_node-3] [WARN] [1797515928.821485064] [object_pose_node]: Camera info for 'rk_table_camera' not received yet, skipping
+[world_pose_node-2] [WARN] [1797515928.833672818] [world_pose_node]: Camera info for 'robot_table_camera' not received yet, skipping
+[object_pose_node-3] [WARN] [1797515928.848257876] [object_pose_node]: Camera info for 'robot_table_camera' not received yet, skipping
+[object_pose_node-3] [WARN] [1797515928.911737845] [object_pose_node]: base_link -> rk tf not available yet, skipping 'rk_table_camera' frame
+[object_pose_node-3] [WARN] [1797515928.933718502] [object_pose_node]: base_link -> perception tf not available yet, skipping 'robot_table_camera' frame
+[object_pose_node-3] [WARN] [1797515929.075902403] [object_pose_node]: base_link -> rk tf not available yet, skipping 'rk_table_camera' frame
+[object_pose_node-3] [WARN] [1797515929.158375795] [object_pose_node]: base_link -> perception tf not available yet, skipping 'robot_table_camera' frame
+[object_pose_node-3] [WARN] [1797515929.211212636] [object_pose_node]: base_link -> perception tf not available yet, skipping 'robot_table_camera' frame
+[object_pose_node-3] [WARN] [1797515930.780626896] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515930.789938535] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515932.271408995] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515934.044845578] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515934.250691092] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515938.475028614] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515938.491063593] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515938.499281610] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515939.856487991] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515939.861140077] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515940.552622355] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515940.838358951] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515940.842739639] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515942.469881463] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515943.050205499] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515943.630363337] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515943.638281915] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515943.658572261] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515943.667451962] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515944.534496939] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515944.557279708] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [INFO] [1797515944.560637439] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/icra/scenario-start> (00:00:11.369)]
+[bdd_coordination_node-1] [INFO] [1797515944.593455686] [bdd.collab_coordinator]: Goal accepted for f72c93e4-401e-4311-8a72-99e4fc904877
+[object_pose_node-3] [WARN] [1797515945.119632231] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515945.591069209] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.024s old)
+[bdd_coordination_node-1] [WARN] [1797515945.592671727] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515946.627640115] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515947.749374215] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515948.827781108] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515948.981755790] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515948.986131785] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515949.010684153] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515949.041476692] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515949.296361102] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515949.849544226] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515950.587807752] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515950.609050026] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515950.851617057] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515951.641013434] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515951.885674462] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515952.235603829] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515952.236311594] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.036s old)
+[object_pose_node-3] [WARN] [1797515952.238939382] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515952.244909682] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515952.248792766] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515952.253631131] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515952.257546320] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515952.886103229] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515953.810476453] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515953.818833695] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515953.830731232] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515953.836722660] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515953.903106121] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515954.602068054] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515954.606164998] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515955.010518742] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515955.323635103] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515955.327122505] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515955.341523119] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515956.015389314] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515956.333896709] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515957.055913847] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515957.630014126] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515957.636865605] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515958.094075661] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.026s old)
+[bdd_coordination_node-1] [WARN] [1797515958.095897284] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515958.238634766] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.243611720] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.260020666] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.263715158] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.272845486] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.701009692] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.709293347] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515958.714314467] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515959.226424891] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515959.563371466] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515959.567440037] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515960.239548630] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515961.047771832] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515961.310465044] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515962.009057338] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515962.013560701] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515962.363278984] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515962.704697222] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515963.417102011] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515963.637812746] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515963.741104513] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515964.511641660] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515964.928218140] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515964.953100068] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515965.528653011] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515965.790500697] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.006s old)
+[bdd_coordination_node-1] [WARN] [1797515966.610620910] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515966.803936019] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.002s old)
+[bdd_coordination_node-1] [INFO] [1797515967.102258617] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/coordination/E_PICK_START> (00:00:27.598)]
+[object_pose_node-3] [WARN] [1797515967.491100639] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515967.618832005] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515967.888656999] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.702s old)
+[object_pose_node-3] [WARN] [1797515968.586975835] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515968.619643759] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515968.738564389] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515968.851329398] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515968.855211091] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515968.862058741] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515968.865731495] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515968.896949261] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (2.412s old)
+[object_pose_node-3] [WARN] [1797515969.072677442] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515969.076612278] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515969.622482611] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515969.934984138] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (3.152s old)
+[object_pose_node-3] [WARN] [1797515970.281688463] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515970.535175553] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515970.631707181] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515970.826600748] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515970.954052810] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515970.955549061] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (3.932s old)
+[object_pose_node-3] [WARN] [1797515971.138735354] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515971.221887092] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515971.476383045] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515971.545248112] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515971.665950561] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515971.907996349] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515971.918646381] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515971.927933908] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515971.970011786] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (4.652s old)
+[object_pose_node-3] [WARN] [1797515972.039265663] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515972.389724824] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515972.673560209] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515972.672403047] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [WARN] [1797515973.027235290] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (5.422s old)
+[object_pose_node-3] [WARN] [1797515973.115832782] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.255121508] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.275778584] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.504124354] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.648792957] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.732498247] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515973.757313703] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515973.890879898] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515973.953348993] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515974.042073352] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (6.002s old)
+[object_pose_node-3] [WARN] [1797515974.188553062] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515974.608727054] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515974.734515600] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515974.813132339] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515974.844833162] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515974.856904887] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515975.151803565] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515975.170152326] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (6.802s old)
+[object_pose_node-3] [WARN] [1797515975.305248075] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515975.566622715] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515975.786655262] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515975.818185029] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515976.032943425] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515976.139123375] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515976.220886429] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (7.552s old)
+[object_pose_node-3] [WARN] [1797515976.371801713] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515976.541810617] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515976.805623473] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515976.863533921] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515976.896259081] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515976.934317981] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515977.142206597] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515977.326725825] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (8.352s old)
+[object_pose_node-3] [WARN] [1797515977.346660267] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515977.476246796] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515977.572435510] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515977.660949321] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515977.711285501] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515977.959221020] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515978.357399801] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515978.364679774] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (8.972s old)
+[object_pose_node-3] [WARN] [1797515978.460882511] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515978.679456830] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515978.980405780] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515978.986484334] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515979.007750879] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515979.063344083] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515979.417777014] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515979.443060201] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (9.712s old)
+[object_pose_node-3] [WARN] [1797515979.597245019] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515979.737384773] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515979.925867429] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515980.040542039] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515980.102197309] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515980.176138110] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515980.335781596] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515980.519057782] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (10.402s old)
+[object_pose_node-3] [WARN] [1797515980.594222342] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515980.716284215] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515981.062127770] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515981.090567380] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515981.498121731] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515981.554280773] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (11.252s old)
+[object_pose_node-3] [WARN] [1797515981.630321072] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515981.789253275] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515982.109418066] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515982.111701697] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[object_pose_node-3] [WARN] [1797515982.243444057] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515982.327366485] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515982.633390716] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (12.112s old)
+[bdd_coordination_node-1] [WARN] [1797515983.131396870] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) not started
+[bdd_coordination_node-1] [INFO] [1797515983.468524561] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/coordination/E_PICK_END> (00:00:39.163)]
+[bdd_coordination_node-1] [WARN] [1797515983.662841011] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (12.872s old)
+[bdd_coordination_node-1] [WARN] [1797515984.669523107] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (13.552s old)
+[bdd_coordination_node-1] [WARN] [1797515985.710163780] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (14.302s old)
+[object_pose_node-3] [WARN] [1797515985.889549056] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515986.330470356] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515987.019016688] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.044s old)
+[object_pose_node-3] [WARN] [1797515987.389619469] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515987.394675753] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515987.404197960] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515988.021336333] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.724s old)
+[object_pose_node-3] [WARN] [1797515988.168415702] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515988.173315747] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515989.050198931] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (2.454s old)
+[object_pose_node-3] [WARN] [1797515989.135153972] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515989.340797535] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515989.347584461] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515989.864923367] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515990.076701176] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (3.194s old)
+[object_pose_node-3] [WARN] [1797515990.785753050] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515991.228915815] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (3.954s old)
+[object_pose_node-3] [WARN] [1797515991.546708256] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515991.963330487] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515991.975429945] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515992.325956617] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (4.774s old)
+[object_pose_node-3] [WARN] [1797515993.079401128] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515993.202310343] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515993.341288107] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515993.603519619] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515993.794191956] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.050s old)
+[object_pose_node-3] [WARN] [1797515994.168270109] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515994.225307131] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797515994.807472180] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.022s old)
+[object_pose_node-3] [WARN] [1797515994.963566478] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515997.557005299] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797515997.567598004] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [INFO] [1797515997.816650314] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/coordination/E_INTERACTION_DETECTED> (00:00:49.437)]
+[object_pose_node-3] [WARN] [1797515998.988122807] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.043682328] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.055604592] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.059841969] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.072834316] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.077364893] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516000.083536193] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516001.467238770] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516001.732243702] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516002.814348636] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516002.818759928] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516003.195854194] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516003.423506667] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.162s old)
+[object_pose_node-3] [WARN] [1797516004.650715252] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516005.447415602] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516005.936627397] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.048s old)
+[object_pose_node-3] [WARN] [1797516006.155690461] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [INFO] [1797516006.369062057] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/coordination/E_PLACE_START> (00:00:55.719)]
+[bdd_coordination_node-1] [WARN] [1797516006.463126753] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 55.809999999 not in [39.163999999, 55.719999999]
+[object_pose_node-3] [WARN] [1797516006.969234282] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516007.666726296] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 55.963999999 not in [39.163999999, 55.719999999]
+[object_pose_node-3] [WARN] [1797516008.294476080] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516008.302546389] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516008.852631838] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 56.983999999 not in [39.163999999, 55.719999999]
+[object_pose_node-3] [WARN] [1797516009.394095307] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516009.398833172] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516009.406681945] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516009.860487163] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 57.833999999 not in [39.163999999, 55.719999999]
+[bdd_coordination_node-1] [INFO] [1797516010.047969272] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/coordination/E_PLACE_END> (00:00:58.498)]
+[object_pose_node-3] [WARN] [1797516010.320590803] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.327654575] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.337514527] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.342476230] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.348113269] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.353572070] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.365315594] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516010.378370716] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516010.602664377] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.086s old)
+[bdd_coordination_node-1] [WARN] [1797516011.176664377] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 59.009999999 not in [39.163999999, 55.719999999]
+[object_pose_node-3] [WARN] [1797516011.937283821] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516011.944596116] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[bdd_coordination_node-1] [WARN] [1797516012.641550494] [bdd.collab_coordinator]: transform observation policy 'collab-icra:container-not-dropped-policy' rejected provider 'collab-icra:tf-poses': (during) out of horizon - 59.261999999 not in [39.163999999, 55.719999999]
+[bdd_coordination_node-1] [WARN] [1797516012.661274754] [bdd.collab_coordinator]: TF 'base_link' to 'drawer_handle' is stale (1.088s old)
+[bdd_coordination_node-1] [INFO] [1797516012.811474100] [bdd.collab_coordinator]: Result received for f72c93e4401e43118a7299e4fc904877: TRUE (00:01:00.485)
+[bdd_coordination_node-1] [INFO] [1797516013.120205746] [bdd.collab_coordinator]: received event [<https://secorolab.github.io/models/demos/collab/icra/scenario-end> (00:01:00.509)]
+[object_pose_node-3] [WARN] [1797516013.163185432] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[bdd_coordination_node-1] [INFO] [1797516013.878799830] [bdd.collab_coordinator]: Scenario f72c93e4401e43118a7299e4fc904877 finished, removing...
+[object_pose_node-3] [WARN] [1797516013.992916187] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516014.095754846] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516014.120790586] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516014.125217516] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516014.921371473] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516014.925967039] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.751771320] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.760188960] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.771844406] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.777736810] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.815642905] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516015.823250884] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516016.885916254] [object_pose_node]: Camera pose for 'robot_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516016.889727436] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping
+[object_pose_node-3] [WARN] [1797516016.956187523] [object_pose_node]: Camera pose for 'rk_table_camera' is stale, skipping

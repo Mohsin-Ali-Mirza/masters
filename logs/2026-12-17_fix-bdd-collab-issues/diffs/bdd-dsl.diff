@@ -1,0 +1,173 @@
+diff --git a/src/bdd_dsl/models/observation.py b/src/bdd_dsl/models/observation.py
+index 9d676a2..e46cce5 100644
+--- a/src/bdd_dsl/models/observation.py
++++ b/src/bdd_dsl/models/observation.py
+@@ -281,7 +281,9 @@ class LinearDistanceEvaluator(ModelBase, ObservationPolicyEvaluator):
+     position_extractor: PositionXYZExtractorProtocol
+     max_time_offset: float | None
+     report_missing: bool = True
+-    report_mismatched_time: bool = False
++    # Temporally incompatible inputs are insufficient evidence: report Unknown instead of
++    # silently dropping the evaluation, so the gap is visible in the fluent's timeline.
++    report_mismatched_time: bool = True
+ 
+     def __init__(
+         self,
+@@ -290,7 +292,7 @@ class LinearDistanceEvaluator(ModelBase, ObservationPolicyEvaluator):
+         observations: set[URIRef],
+         position_extractor: PositionXYZExtractorProtocol | None = None,
+         report_missing: bool = True,
+-        report_mismatched_time: bool = False,
++        report_mismatched_time: bool = True,
+     ) -> None:
+         ModelBase.__init__(self, node_id=evaluator_id, graph=graph)
+         ObservationPolicyEvaluator.__init__(
+@@ -374,12 +376,21 @@ class LinearDistanceEvaluator(ModelBase, ObservationPolicyEvaluator):
+     ) -> tuple[bool | Trinary | None, str]:
+         time_offset = None
+         if self.max_time_offset is not None:
++            new_evidence = False
+             for observation in observations:
+                 if observation.observation_uri not in self.observation_uris:
+                     raise ValueError(
+                         f"unexpected linear distance observation: {observation.observation_uri}"
+                     )
++                previous = self._latest_samples.get(observation.observation_uri)
++                if previous is None or previous.stamp != observation.stamp:
++                    new_evidence = True
+                 self._latest_samples[observation.observation_uri] = observation
++            if not new_evidence:
++                # A provider re-delivered samples it already delivered (e.g. a TF lookup
++                # returning the same stamped transform): evaluating again would count the
++                # same evidence twice.
++                return None, "no new samples since the last evaluation"
+             observations = list(self._latest_samples.values())
+             if len(observations) == 2:
+                 time_offset = max(observation.stamp for observation in observations) - min(
+@@ -468,6 +479,55 @@ def trin_policy_and(trinaries: list[TrinaryStamped], **kwargs: Any) -> tuple[boo
+     return result, reason
+ 
+ 
++def make_trin_policy_persistent(min_duration: float) -> TrinariesPolicyProtocol:
++    """Reduce a fluent timeline, counting only violations that persist.
++
++    ``trin_policy_and`` lets a single False (or Unknown) sample among thousands decide the
++    fluent. This reduction treats the timeline as piecewise constant (each sample holds
++    until the next one) and returns False only if the fluent is continuously False for at
++    least ``min_duration`` seconds; otherwise Unknown if it is continuously Unknown for at
++    least ``min_duration``; otherwise True. The last sample of a run of equal values holds
++    until the next sample, so a lone final sample has zero duration.
++    With ``min_duration == 0`` any False sample still fails, like ``trin_policy_and``.
++    """
++    if min_duration < 0.0:
++        raise ValueError("min_duration must be non-negative")
++
++    def _longest(trinaries: list[TrinaryStamped], value: Any) -> float:
++        longest = 0.0
++        run_start: float | None = None
++        for i, trin_st in enumerate(trinaries):
++            if trin_st.trinary is value:
++                if run_start is None:
++                    run_start = trin_st.stamp
++                end = trinaries[i + 1].stamp if i + 1 < len(trinaries) else trin_st.stamp
++                longest = max(longest, end - run_start)
++            else:
++                run_start = None
++        return longest
++
++    def trin_policy_persistent(
++        trinaries: list[TrinaryStamped], **kwargs: Any
++    ) -> tuple[bool | Trinary, str]:
++        if len(trinaries) == 0:
++            return Unknown, "no trinary assertions"
++        ordered = sorted(trinaries, key=lambda trin_st: trin_st.stamp)
++        has_false = any(trin_st.trinary is False for trin_st in ordered)
++        has_unknown = any(trin_st.trinary is Unknown for trin_st in ordered)
++        longest_false = _longest(ordered, False)
++        if has_false and (min_duration == 0.0 or longest_false >= min_duration):
++            return False, f"false for {longest_false:.3f} s (>= {min_duration:g} s)"
++        longest_unknown = _longest(ordered, Unknown)
++        if has_unknown and (min_duration == 0.0 or longest_unknown >= min_duration):
++            return Unknown, f"unknown for {longest_unknown:.3f} s (>= {min_duration:g} s)"
++        return True, (
++            f"no false or unknown interval of {min_duration:g} s or longer "
++            f"(longest false {longest_false:.3f} s, unknown {longest_unknown:.3f} s)"
++        )
++
++    return trin_policy_persistent
++
++
+ def _uri_or_none_value(graph: Graph, subject_id: URIRef, predicate: URIRef) -> URIRef | None:
+     val_node = graph.value(subject=subject_id, predicate=predicate, any=False)
+     nm = graph.namespace_manager
+diff --git a/tests/test_bdd_exec.py b/tests/test_bdd_exec.py
+index 6cb12ce..815f5ee 100644
+--- a/tests/test_bdd_exec.py
++++ b/tests/test_bdd_exec.py
+@@ -48,6 +48,7 @@ from bdd_dsl.models.observation import (
+     StringEntityMapper,
+     TrinaryStamped,
+     trin_policy_and,
++    make_trin_policy_persistent,
+ )
+ from bdd_dsl.models.time_constraint import process_time_constraint_model
+ from bdd_dsl.models.urirefs import (
+@@ -356,21 +357,55 @@ def test_linear_distance_can_report_mismatched_sample_times_as_unknown():
+     assert "0.17 m" in reason
+     assert "input time offset 0.08 s" in reason
+ 
++    # default: temporally incompatible inputs are reported as Unknown
++    assert LinearDistanceEvaluator.report_mismatched_time is True
+     result, reason = evaluator.evaluate(
+         [ObservationStamped(second_uri, provider_uri, 1.11, (0.17, 0.0, 0.0))]
+     )
+-    assert result is None
++    assert result is Unknown
+     assert "input time offset 0.11 s" in reason
+     assert "more than 0.1 s" in reason
+ 
+-    evaluator.report_mismatched_time = True
++    # re-delivering the same samples is not new evidence
+     result, reason = evaluator.evaluate(
+         [ObservationStamped(second_uri, provider_uri, 1.11, (0.17, 0.0, 0.0))]
+     )
+-    assert result is Unknown
++    assert result is None
++    assert "no new samples" in reason
++
++    # opting out drops the evaluation instead
++    evaluator.report_mismatched_time = False
++    result, reason = evaluator.evaluate(
++        [ObservationStamped(second_uri, provider_uri, 1.12, (0.17, 0.0, 0.0))]
++    )
++    assert result is None
+     assert "more than 0.1 s" in reason
+ 
+ 
++def test_persistent_trinary_policy_ignores_short_violations():
++    def timeline(values, dt=0.01):
++        return [TrinaryStamped(i * dt, value) for i, value in enumerate(values)]
++
++    policy = make_trin_policy_persistent(0.1)
++    # a 0.03 s false blip among true samples does not fail the fluent
++    value, reason = policy(timeline([True] * 50 + [False] * 3 + [True] * 50))
++    assert value is True, reason
++    # 0.2 s of continuous false fails it
++    value, _ = policy(timeline([True] * 50 + [False] * 20 + [True] * 50))
++    assert value is False
++    # persistent unknown without persistent false -> unknown
++    value, _ = policy(timeline([Unknown] * 20 + [True] * 50 + [False] * 2 + [True] * 5))
++    assert value is Unknown
++    # false wins over unknown
++    value, _ = policy(timeline([Unknown] * 20 + [False] * 20))
++    assert value is False
++    # min_duration 0 behaves like trin_policy_and for false
++    value, _ = make_trin_policy_persistent(0.0)(timeline([True, False, True]))
++    assert value is False
++    value, _ = policy([])
++    assert value is Unknown
++
++
+ def test_provider_snapshot_evaluates_only_current_mapped_observations():
+     provider_uri = URIRef("urn:test:provider")
+     policy_uri = URIRef("urn:test:policy")
