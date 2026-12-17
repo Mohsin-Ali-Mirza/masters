@@ -1,0 +1,89 @@
+repositories:
+  metamodels:
+    type: git
+    url: git@github.com:secorolab/metamodels.git
+    version: main
+  bdd_collab_bhv_cpp:
+    type: git
+    url: git@github.com:secorolab/bdd_collab_bhv_cpp.git
+    version: demo
+  bdd_ros2_interfaces:
+    type: git
+    url: git@github.com:secorolab/bdd_ros2_interfaces.git
+    version: main
+  bdd_exec_ros2:
+    type: git
+    url: git@github.com:secorolab/bdd_exec_ros2.git
+    version: jazzy
+  aruco_perception:
+    type: git
+    url: git@github.com:secorolab/aruco_perception.git
+    version: main
+  coord-dsl:
+    type: git
+    url: git@github.com:secorolab/coord-dsl.git
+    version: main
+  coord2b:
+    type: git
+    url: git@github.com:rosym-project/coord2b.git
+    version: master
+  motion-spec:
+    type: git
+    url: git@github.com:secorolab/motion-spec.git
+    version: dev
+  rec:
+    type: git
+    url: git@github.com:secorolab/rec.git
+    version: dev
+  orocos_kinematics_dynamics:
+    type: git
+    url: git@github.com:secorolab/orocos_kinematics_dynamics.git
+    version: feature/achd_fixed_joint
+  motion-spec-dsl:
+    type: git
+    url: git@github.com:secorolab/motion-spec-dsl.git
+    version: dev
+  scene-dsl:
+    type: git
+    url: git@github.com:secorolab/scene-dsl.git
+    version: main
+  bdd-dsl:
+    type: git
+    url: git@github.com:minhnh/bdd-dsl.git
+    version: main
+  robbdd:
+    type: git
+    url: git@github.com:minhnh/robbdd.git
+    version: main
+  mj_kdl_wrapper:
+    type: git
+    url: git@github.com:vamsikalagaturu/mj_kdl_wrapper.git
+    version: v0.3.17
+  rdf-utils:
+    type: git
+    url: git@github.com:minhnh/rdf-utils.git
+    version: main
+  rdflib:
+    type: git
+    url: git@github.com:secorolab/rdflib.git
+    version: 7.6.0-fix-multi-type-scoped-context
+  robif2b:
+    type: git
+    url: git@github.com:secorolab/robif2b.git
+    version: dev
+  robotiq_driver_noros:
+    type: git
+    url: git@github.com:secorolab/robotiq_driver_noros.git
+    version: main
+  robotiq_ft:
+    type: git
+    url: git@github.com:secorolab/robotiq_ft.git
+    version: main
+  serial:
+    type: git
+    url: git@github.com:secorolab/serial.git
+    version: noros
+  kdl_parser:
+    type: git
+    url: git@github.com:secorolab/kdl_parser.git
+    version: main

@@ -1,0 +1,21 @@
+{
+    "names": {
+        "robif2b": {
+            "cmake-args": [
+                "-DENABLE_ETHERCAT=OFF",
+                "-DENABLE_KELO=OFF",
+                "-DENABLE_KORTEX=ON",
+                "-DENABLE_KORTEX_API_AUTO_DOWNLOAD=ON",
+                "-DENABLE_ROBOTIQ_FT=ON",
+                "-DENABLE_ROBOTIQ_GRIPPER=ON",
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ]
+        },
+        "mj_kdl_wrapper": {
+            "cmake-args": [
+                "-DBUILD_TESTS=ON",
+                "-DMJ_KDL_FETCH_MENAGERIE=ON"
+            ]
+        }
+    }
+}

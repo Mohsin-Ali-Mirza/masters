@@ -1,0 +1,20 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/mohsin/ws/install/example.rdflib.plugin.sparqleval/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/example.rdflib.plugin.parser/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/bdd_exec_ros2/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/bdd_ros2_interfaces/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/aruco_perception/lib/python3.12/site-packages",
+        "/home/mohsin/ros2_ws/install/my_robot_controller/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/mohsin/ws/install/example.rdflib.plugin.sparqleval/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/example.rdflib.plugin.parser/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/bdd_exec_ros2/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/bdd_ros2_interfaces/lib/python3.12/site-packages",
+        "/home/mohsin/ws/install/aruco_perception/lib/python3.12/site-packages",
+        "/home/mohsin/ros2_ws/install/my_robot_controller/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}

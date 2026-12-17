@@ -1,0 +1,30 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/mohsin/ws/install/bdd_ros2_interfaces/include/**",
+        "/home/mohsin/ws/install/aruco_perception/include/**",
+        "/opt/ros/jazzy/include/**",
+        "/home/mohsin/ws/src/bdd_collab_bhv_cpp/include/**",
+        "/home/mohsin/ws/src/coord2b/include/**",
+        "/home/mohsin/ws/src/kdl_parser/include/**",
+        "/home/mohsin/ws/src/mj_kdl_wrapper/include/**",
+        "/home/mohsin/ws/src/robif2b/include/**",
+        "/home/mohsin/ws/src/robotiq_driver_noros/include/**",
+        "/home/mohsin/ws/src/robotiq_ft/include/**",
+        "/home/mohsin/ws/src/serial/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}
