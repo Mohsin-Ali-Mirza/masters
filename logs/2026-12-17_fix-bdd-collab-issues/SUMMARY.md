@@ -1,5 +1,7 @@
 # Summary: fixing the problems in "One Test, Two Worlds"
 
+**Overview of all changes and results (Round 1 and Round 2): `CHANGES.md`.**
+
 Date: 2026-12-17. Full chronological record: `LOG.md`. Proposed paper text: `PAPER_CORRECTIONS.md`.
 Numbers: `results/tables.md` (corrected tables), `results/table4_recorded.txt`.
 
@@ -17,6 +19,20 @@ Numbers: `results/tables.md` (corrected tables), `results/table4_recorded.txt`.
 | 6c | Oracle(s) never reported | — | **Computed**: every run fails or is unknown in every variant (tables.md §F). |
 | 6d | Run selection undisclosed | far_right run had 0 `/bdd/status` messages and was replaced the next day; 4 wrist-pull runs were also re-recorded the next day | **Documented** (PAPER_CORRECTIONS.md §10). |
 | 6e | Typos | — | Listed (PAPER_CORRECTIONS.md §11). No LaTeX source to edit. |
+
+## Step 16 follow-up (offline only, each fix checked against an injected-failure control)
+
+| Fluent | Fix tried | Result | Control |
+|---|---|---|---|
+| F1 ArUco sim | hold the last pose (≤ 2 s) while the gripper stays > 0.20 m away | **0/0/40 → 40/0/0**, real 20/0/0, agrees with GT 40/40 | moved container caught 40/40, 20/20 |
+| F2 sim | "drop is absorbing" reduction (ABS) + marker_2 only, or window +2 s | **0/40 → 40/0/0**, matches GT | 80/80 injected drops caught (incl. late) |
+| F2 real | ABS, marker_2, lag compensation, tilt gate, median, 0.17 m | **not fixed**: best 6–7/12/1–2 | rotation-free variant passed real 19/0/1 but **failed** the drop control → rejected |
+| F3 | limit/reduction options vs the 5 wrist-pull runs | estimated wrench catches wrist pulls 5/5 in every option; est. RMS 20 N PERS: real 15/5, sim 40/0 (needs approval) | wrist-pull runs |
+| F3 | "violation only if the robot does not yield" | robot moves at 0.13 m/s median under > 15 N; real 20/0 (PERS), but wrist pulls then pass: changes the requirement | stiff robot caught 16/16 |
+| F4 GT | judge the handle frame | **reproduces the paper's 36/4 and 35/5 exactly** → explains the irreproducible Table IV rows | – |
+| F4 real | per-run diagnosis from pose stability | 6 pass, 7 robot, 4 spec (E1.1 only), 1 test, 2 partial | moved container caught 20/20; not checked against labels |
+
+No source code changed in step 16. Details: `LOG.md` step 16, `results/followup.md`.
 
 ## Files changed (all on local branch `fix/paper-issues`, uncommitted, nothing pushed)
 
@@ -54,8 +70,8 @@ Tests after the changes:
    attempts (an outlier gate; a rigid-attachment evaluator) are documented as failures.
 5. **F3 limit, F4 target frame and E1.1 threshold were deliberately not changed.** They are
    requirement decisions; only data for deciding them is provided.
-6. **The paper's Table IV discrepancies are reported, not explained.** I could not find the
-   evaluation that produced the paper's real F2 and sim F4-GT numbers.
+6. **The real F2 Table IV discrepancy is reported, not explained** (the F4 GT rows are explained in step 16). I could not find the
+   evaluation that produced the paper's real F2 numbers.
 7. **The persistent reduction's 0.25 s is an arbitrary choice** (it matches the RMS window). It was
    not tuned; other values would give other numbers.
 8. **The "primary clause" selection for the oracle in tables.md §F is mine, not the paper's.**

@@ -1,3 +1,4 @@
-# Per-run JSON dumps (~55 MB). Regenerate with scripts/extract_status.py and scripts/reeval.py.
+# Per-run JSON dumps (~55 MB) and the bag cache. Regenerate with scripts/extract_status.py, scripts/reeval.py, scripts/cache_runs.py.
 results/status/
 results/reeval/
+results/cache/

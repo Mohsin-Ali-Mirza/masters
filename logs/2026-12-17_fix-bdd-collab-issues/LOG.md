@@ -239,3 +239,102 @@ Results (full tables in `results/tables.md`):
 - Added `.gitignore` in this folder for `results/status/` and `results/reeval/` (~55 MB, regenerable), so the folder can be committed to the masters repo without bulk.
 - Updated Claude's memory: the workspace note (fix branches, the cmake-clean-cache gotcha, ROS_DOMAIN_ID for validation runs) and a new note on this logging convention.
 - Not touched: the dataset (~/2026-bdd_collab, read only), ~/old_ws, your running BDD launch (pts/3).
+
+### Step 16 (2026-12-17 20:05–20:17): Follow-up: the "Table IV as cases" fix plan plus extra ideas, each checked against a control
+Input: a row-by-row fix plan for Table IV (F1 hold/earlier check, F2 sustained/filtered/later window, F3 RMS + wrist pulls, F4 per-run diagnosis), plus the request to try other fixes too. **All fixes in this step are offline re-evaluations of the recorded runs. No source code was changed in this step.**
+
+Scripts and outputs:
+- `scripts/cache_runs.py` → `results/cache/*.pkl` (65 runs, 1 m 46 s; git-ignored, 72 MB). Raw marker, gripper, GT and workspace signals read once from the bags.
+- `scripts/followup_experiments.py` → `results/followup.md` (all tables) and `results/followup_per_run.json` (per-run verdicts). Runtime ~45 s.
+- Diagnostics: `scripts/f2err.py` (F2 error vs lag), `scripts/f2dbg.py` (late-drop travel, real lag), `scripts/f2real.py` (real F2 per run). Their output is quoted below.
+
+**Controls added.** A fix only counts if it still catches a real failure:
+- F1/F4 "moved": every marker pose is shifted 1.0 m away from the workspace and must give F. A first try used a 0.6 m shift in +y. That was **too weak**: the shifted container was still inside the robot workspace for E1.2 in 5 sim runs. Replaced.
+- F2 "drop": the container is left behind (marker poses × G(t_d)·G(t)⁻¹, which keeps the recorded noise and visibility) at 50 % of the transport and at a "late" time. A first late drop at 85 % was **too weak**: the gripper then travels only 0.12–0.19 m in sim (median 0.14 m), barely past the 0.12 m limit. It was replaced by "the last moment from which the gripper still ends ≥ 0.30 m away".
+- F3: the 5 wrist-pull runs, where the pulls are deliberate, plus a synthetic "stiff robot" for the yield idea.
+
+#### F1: fixed by "hold the last pose while nobody touches the container"
+- Cause, now measured: in sim the marker is last seen **1.04–1.73 s before E_PICK_START** (all 40 runs), and the F1 window is the last 2 s. The gripper is still **0.27–0.39 m** from the marker at that moment, so the container is not touched yet.
+- **Hold:** when no fresh pose exists, re-use the last pose (≤ 2 s old) only while the gripper has stayed > 0.20 m from the container since then.
+  - Sim 0/0/40 → **40/0/0** (all three evaluators, AND and PERS).
+  - Real stays 20/0/0.
+  - Moved control caught 40/40 sim and 20/20 real.
+  - Agrees with GT in **40/40** sim runs.
+- Earlier window [ps−3.5, ps−1.5] without hold: 36/0/4 (AND). Weaker than hold.
+- Not in the code yet. In the live object node it needs the gripper TF for the contact check.
+
+#### F2: sim fixed by an F2-specific reduction; real not fixed
+- Error source (`f2err.py`, sim, transport, against GT):
+  - **marker_1 is biased in 298/299 samples** (median 9.4 cm). It is a constant offset, not lag: the best time shift does not reduce it. The fingers hide part of the marker.
+  - marker_2 is accurate (median 0.9 cm) except **336/4340 samples (7.7 %)** that are about 0.31 m off at any time shift ≤ 1 s (flips). Those samples are tilted more (median 11.2° vs 5.4°).
+  - So in sim the remaining F2 errors are **not** timing lag.
+- Variants, each with the paper's AND, the 0.25 s PERS, and a new **ABS** ("a drop is absorbing") reduction. ABS gives F if false samples persist ≥ 1 s with no true sample between them, P if ≥ 4 of the last 5 fresh samples are true, else U. A dropped container cannot jump back into the gripper by itself, so isolated false samples are measurement errors, and a visibility gap between two true stretches cannot hide a drop. Full table in `results/followup.md`.
+
+  | Variant | Sim AND / PERS / ABS | Real AND / PERS / ABS | Injected drops caught (sim / real), ABS |
+  |---|---|---|---|
+  | baseline (step 12 fixes) | 0/40/0 · 0/10/30 · 18/22/0 | 0/19/1 · 0/19/1 · 6/12/2 | 80/80 · 38/40 |
+  | marker_2 only | 0/40/0 · 0/7/33 · **40/0/0** | 0/19/1 · 0/19/1 · 6/12/2 | **80/80** · 38/40 |
+  | window starts 2 s after pick end | 0/40/0 · 0/7/33 · **40/0/0** | same | **80/80** · 38/40 |
+  | upright (yaw-only container) | no gain (it makes the median error worse, 1.7 vs 0.9 cm) | – | – |
+  | 0.5 s median of the distance | 23/17/0 (ABS) | 2/16/2 | 80/80 · 38/40 |
+  | marker_2 + 10° tilt gate | 40/0/0 (ABS), 0/4/36 (PERS) | 6/11/3 | 80/80 · 36/40 |
+  | real lag 0.24 s compensation | no change | no change | – |
+  | rotation-free (\|marker_2−gripper\| ≈ 0.22 m) | 40/0/0 (ABS) | **19/0/1** | **FAILS control: 51/80 · 17/40** (late drops 11/40 sim, 0/20 real) → rejected |
+  | REQUIREMENT CHANGE 0.17 m | 40/0/0 (ABS) | 7/12/1 | 80/80 · 38/40 |
+
+  The 38/40 real is because the slip run has no container evidence (U) in both injections. The slip run itself stays **U** in every variant, which is correct.
+- **Result:**
+  - **Sim F2 is fixed** by ABS + (marker_2 only, or the window starting 2 s after the pick). It goes 0/40 → 40/0, matches GT 40/40, and catches all 80 injected drops, including the late ones.
+  - **Real F2 is not fixed** by any variant that passes the controls (best 6–7 P / 12 F / 1–2 U). `f2real.py` shows why: 14–63 % of real samples are false, in stretches of **0.4–4.8 s**. The handle position in the gripper frame differs between runs (y from −0.02 to +0.10 m).
+  - Per-run lag estimated from the data is median 0.24 s (p10 0.07, p90 0.49). Compensating it changes no verdict.
+  - On the real robot only marker_2 is ever visible in transport. Its 0.22 m lever to the handle turns small rotation errors into sustained position errors. Without ground truth it cannot be decided whether the container also shifted in the grasp. The step 13 conclusion stands for real: marker placement, a second camera, or a different provider are needed.
+
+#### F3: wrist-pull controls for the limit and reduction options, plus a "yield" idea
+- **The estimated wrench (P3.2) catches the wrist-pull runs 5/5 in every option tested** (15/20/25 N, inst./RMS, AND/PERS).
+- The measured FT (P3.1) catches 4/5 at 15 N and loses them at higher limits (25 N RMS: 0/5). That fits the sensor being blind to wrist pulls.
+- Candidate for the human-approval report: **estimated RMS, 20 N, PERS: real 15/5/0, sim 40/0/0, wrist pulls 0/5/0 (all caught).** At 15 N (as specified) it is 9/11/0.
+- **Extra idea, "a force above the limit counts only if the robot does not yield"** (end-effector speed < 0.02 m/s over 0.2 s):
+  - The real arm moves at a median **0.13 m/s** while the estimated force is > 15 N. Only 2.9 % of those samples are < 0.02 m/s. This is evidence that the robot is compliant and the large forces are the human's guidance.
+  - Under PERS, real 20/0/0. The stiff control is caught in every run that fails the plain limit (16/16 PERS).
+  - **But it changes what F3 means**: the wrist pulls then pass 4/1 under PERS, because the robot yields to them. Reported as a requirement option, not a fix.
+
+#### F4: the paper's irreproducible GT rows are reproduced; real failures diagnosed per run
+- **Judging the GT handle instead of the GT container centre gives exactly the paper's Table IV numbers:** E1.1 **36/4/0**, E1.3 **35/5/0** (the dataset's recorded centre-based rows are 31/9 and 32/8). The paper's GT rows were most likely computed on the handle frame, the same frame the ArUco rows used through the `drawer_handle` mapping (step 7). This resolves PAPER_CORRECTIONS §1's F4 rows.
+- Spec options (sim GT): centre with 0.46 m → E1.1 40/0. The handle frame → 36/4 and 35/5. Both are requirement changes.
+- ArUco variants (marker_2 + upright, 0.5 s median) change nothing. The ArUco rows already agree with GT in 37–38/40 sim runs. The remaining ones are Unknown runs. Moved control caught 40/40 and 20/20.
+- **Real per run, without labels** (`results/followup.md`, last table), using the pose spread in the static 2 s after the place:
+  - 6 pass.
+  - **7 ROBOT** (stable pose, really outside). One of them (far_right 155345) rests on a single sample.
+  - **4 SPEC** (only E1.1 fails, at 0.31–0.34 m, inside the region the test samples targets from).
+  - **1 TEST** (154437, spread 5.0 cm, borderline).
+  - **2 partial evidence** (Unknowns).
+  - This is a heuristic, **not checked against your labels**. Please confirm the ROBOT runs from the videos.
+
+#### What was not done in this step
+- None of the new fixes (F1 hold, F2 ABS reduction, marker_2-only F2) were put into the source code or run live.
+- The injected failures are synthetic. A real drop may also change visibility (the container leaves the camera view), which would give U rather than F.
+- The ABS parameters (1 s persistence, 4 of the last 5 samples) and the F1 hold (2 s, 0.20 m) were chosen once and not tuned. Other values give other numbers.
+
+### Step 17 (2026-12-17 20:21): Scenario oracle for the round-2 variants
+- Asked for because no one knew yet whether any run passes all four fluents with the step 16 fixes.
+- Script `scripts/oracle_round2.py` → `results/oracle_round2.md`. Oracle = Kleene AND over the fluents, per run. B is true in every run, so it changes nothing. Quadrant runs only.
+- Clause choices:
+  - F1: camera with the 2 s hold.
+  - F2: marker_2 only, absorbing reduction (ABS).
+  - F3: 0.25 s persistent reduction.
+  - F4: camera, fixed container frame.
+
+| Oracle variant | Sim P/F/U | Real P/F/U | Fluents blocking the real runs |
+|---|---|---|---|
+| A: primary clauses (F1 centre, F2, F3 est. RMS 15 N, F4 centre) | **37/0/3** | **1/19/0** | F2 14, F3 11, F4 4 |
+| B: all camera and force clauses as specified | 29/9/2 | 1/19/0 | F2 14, F3 13, F4 13 |
+| C: A with the requirement changes (F2 0.17 m, F3 20 N)† | 37/0/3 | **3/17/0** | F2 13, F3 5, F4 4 |
+
+- Sim: the 3 Unknown runs are F4 camera Unknowns (no container pose after the place). The 9 fails in B are the F4 distance/footprint spec mismatch.
+- Real: at most 3 of 20 runs pass the whole test, even with both requirement changes. F2 alone blocks 13–14 runs. Fixing F3 by policy would still leave real at most about 6/20 (F2 blocks 14).
+- Before step 16, every variant had 0 passes (step 12, table F).
+
+Review of a summary table built from step 16 (pasted by the user). The numbers match `results/followup.md` and `tables.md`, with these corrections:
+- "F3 at 20 N is the only change that helps much on the real robot": not quite. The 0.25 s rule alone takes real F3 from 1–7 to 8–11 passes. 20 N then adds about 6 more for est. RMS (9 → 15).
+- "Yield idea ... rejected": it was reported as a requirement option, not rejected. Under PERS it passes 4 of the 5 wrist-pull runs, not all of them.
+- The F2 sim fix also has a pass condition: at least 4 of the last 5 fresh samples must be true. Without fresh evidence at the end, the run is Unknown, not a pass.

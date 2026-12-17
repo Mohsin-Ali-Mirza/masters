@@ -17,6 +17,12 @@ numbers come from this log folder (`results/table4_recorded.txt`, `results/table
 
 All other 14 rows match the data exactly.
 
+**Update (LOG.md step 16):** the paper's two F4 ground-truth rows are reproduced exactly (36/4/0/0 and
+35/5/0/0) when the GT pose is evaluated at the **handle** (GT centre × (0, −0.12, 0.04)) instead of the
+container centre. The paper's GT rows were most likely computed on the handle frame, the same frame
+the ArUco rows used through the `drawer_handle` mapping (§3). The paper should say which frame was
+judged. Per the scene model, the container centre is what F4 specifies.
+
 **Required:** either replace these rows with the recorded values, or state which runs or
 which offline evaluation produced them.
 
